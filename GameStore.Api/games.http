@@ -1,0 +1,5 @@
+### GET /games 
+GET http://localhost:5023/games
+
+### GET /games/1
+GET http://localhost:5023/games/1
