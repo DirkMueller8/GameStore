@@ -93,3 +93,7 @@ GameStore/
 - Add PUT endpoint for updating games
 - Add DELETE endpoint for removing games
 - Implement persistent data storage (database)
+
+## Resources
+
+- **Training Video**: [Build REST APIs with .NET by Julio Casal](https://www.youtube.com/watch?v=YbRe4iIVYJk) - Comprehensive guide to building REST APIs with .NET
