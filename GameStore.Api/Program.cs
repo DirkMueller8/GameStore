@@ -1,4 +1,7 @@
+
 using GameStore.Api.Dtos;
+
+const string GetGameEndpointName = "GetName";
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
@@ -8,6 +11,45 @@ List<GameDto> games = [
     new(2, "Heaven Light", "White humour", 8.01M, new DateOnly(2018,5,1))
 ];
 
-app.MapGet("/games/{id}", (int id) => games.Find(game => game.Id == id));
+app.MapGet("/games", () => games);
 
+app.MapGet("/games/{id}", (int id) => games.Find(game => game.Id == id))
+   .WithName(GetGameEndpointName);
+
+app.MapPost("/games", (CreateGameDto newGame) =>
+{
+    GameDto game = new(
+        games.Count + 1,
+        newGame.Name,
+        newGame.Genre,
+        newGame.Price,
+        newGame.ReleaseDate
+    );
+
+    games.Add(game);
+
+    return Results.CreatedAtRoute(GetGameEndpointName, new {id = game.Id}, game);
+});
+
+app.MapPut("/games/{id}", (int id, UpdateGameDto updatedGame) =>
+{
+var index = games.FindIndex(game => game.Id == id);
+
+games[index] = new GameDto(
+    id,
+    updatedGame.Name,
+    updatedGame.Genre,
+    updatedGame.Price,
+    updatedGame.ReleaseDate
+    );
+
+    return Results.NoContent();
+});
+
+// DELETE /games/1
+app.MapDelete("/games/{id}", (int id) =>
+{
+    games.RemoveAll(game => game.Id == id);
+    return Results.NoContent();
+});
 app.Run();
