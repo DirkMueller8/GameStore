@@ -2,7 +2,7 @@
 GET http://localhost:5023/games
 
 ### GET /games/1
-GET http://localhost:5023/games/3
+GET http://localhost:5023/games/5
 
 ### POST /games
 POST http://localhost:5023/games
@@ -16,7 +16,7 @@ Content-Type: application/json
 }
 
 ### PUT /games/1  
-PUT http://localhost:5023/games/2
+PUT http://localhost:5023/games/5
 Content-Type: application/json
 
 {
